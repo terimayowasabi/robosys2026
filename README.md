@@ -2,7 +2,7 @@
 このリポジトリは2026年のロボットシステム学の講義で利用するリポジトリです。いくつかのソフトウェアパッケージを公開しています。   
 プログラミングの経験が浅いため、コードに間違い、改善の余地がある場合がありますのでご注意ください。   
 
-![test](https://github.com/terimayowasabi/robosys2026/actions/workflows/test.yml/badge.svg)  
+
 
 # calc コマンド  
 ![test](https://github.com/terimayowasabi/robosys2026/actions/workflows/test.yml/badge.svg)
@@ -20,7 +20,7 @@
   4. calc の実行権限がない場合、` chmod +x calc ` で権限を付与する。  
 
 - 入力
-` $ echo “数式” | ./calc` で利用できる。
+` $ echo "数式" | ./calc` で利用できる。
 
 - 注意事項
   - 数式に含まれる空白、計算に利用できない文字は読み飛ばして計算を行う。
@@ -121,7 +121,7 @@ $ echo "cos45" | ./calc
 
 ## ライセンス
 - このソフトウェアパッケージは、3条項BSDライセンスの下、再頒布および使用が許可されます。
-- このパッケージのコードは、下記のスライド（CC BY-SA 4.0 by Taro Suzuki）のものを、
+- このパッケージのコードの一部は、下記のスライド（CC BY-SA 4.0 by Taro Suzuki）のものを、
   本人の許可を得て自身の著作としたものです。
     - https://github.com/tarolab-cit/lectures/tree/main/robosys2026
 - © 2026 Tomoya Suzuki
