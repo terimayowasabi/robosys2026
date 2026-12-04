@@ -7,7 +7,7 @@
 ## 標準入力から読み込んだ数式を計算する。  
 
 - インストール方法  
-  1. GitHub上で** robosys2026 ** のリポジトリのCode からURLをコピーする。  
+  1. GitHub上で **robosys2026** のリポジトリのCode からURLをコピーする。  
   [robosys2026](https://github.com/terimayowasabi/robosys2026 "robosys2026")
   
   2. terminalで` git clone git@github.com:terimayowasabi/robosys2026.git ` を行いリポジトリをクローンする。
