@@ -7,7 +7,7 @@ import math
 
 
 #入力処理
-def tokenize(form):
+def tokenize(form,ans):
     
     formula = []
     n = 0 
@@ -37,17 +37,21 @@ def tokenize(form):
             if n < len(form) and form[n-1] == ")" and form[n] == "(":
                 formula.append("*")
 
-        elif form[n:n+4] == "root":
-            formula.append(form[n:n+4])
-            n += 4
+        elif form[n:n+2] == "pi":
+            formula.append(math.pi)
+            n += 2
+
+        elif form[n:n+3] == "ans":
+            formula.append(ans)
+            n += 3
 
         elif form[n:n+3] == "sin" or form[n:n+3] == "cos" or form[n:n+3] == "tan":
             formula.append(form[n:n+3])
             n += 3
 
-        elif form[n:n+2] == "pi":
-            formula.append(math.pi)
-            n += 2
+        elif form[n:n+4] == "root":
+            formula.append(form[n:n+4])
+            n += 4                             
 
         else:
             n += 1
@@ -241,46 +245,54 @@ def powsqrt(form):
 
     return form
 
+ans = 0
 
-try:
-    formula = tokenize(input())
+while True:
 
-    if "(" in formula:
-        formula = priority(formula)
+    try:
+        form = input()
 
-    if "sin" in formula or "cos" in formula or "tan" in formula:
-        formula = trigonometric(formula)
+        if form == "end":
+            break
 
-    if "^" in formula or "root" in formula:
-        formula = powsqrt(formula)
+        formula = tokenize(form,ans)
 
-    formula = arithmetic(formula)
-    if formula[0] == -0:
-        formula[0] = 0
+        if "(" in formula:
+            formula = priority(formula)
 
-    ans = formula[0]
-    print(formula[0])
+        if "sin" in formula or "cos" in formula or "tan" in formula:
+            formula = trigonometric(formula)
 
-except ZeroDivisionError:
-    print("ZeroDivision",file=sys.stderr)
-    sys.exit(1)
+        if "^" in formula or "root" in formula:
+            formula = powsqrt(formula)
 
-except ValueError:
-    print("ValueError",file=sys.stderr)
-    sys.exit(1)
+        formula = arithmetic(formula)
+        if formula[0] == -0:
+            formula[0] = 0
 
-except IndexError:
-    print("IndexError",file=sys.stderr)
-    sys.exit(1)
+        ans = formula[0]
+        print(formula[0])
 
-except TypeError:
-    print("TypeError",file=sys.stderr)
-    sys.exit(1)
+    except ZeroDivisionError:
+        print("ZeroDivision",file=sys.stderr)
+        sys.exit(1)
 
-except OverflowError:
-    print("OverflowError",file=sys.stderr)
-    sys.exit(1)
+    except ValueError:
+        print("ValueError",file=sys.stderr)
+        sys.exit(1)
 
-except EOFError:
-    print("EOFError",file=sys.stderr)
-    sys.exit(1)
+    except IndexError:
+        print("IndexError",file=sys.stderr)
+        sys.exit(1)
+
+    except TypeError:
+        print("TypeError",file=sys.stderr)
+        sys.exit(1)
+
+    except OverflowError:
+        print("OverflowError",file=sys.stderr)
+        sys.exit(1)
+
+    except EOFError:
+        print("EOFError",file=sys.stderr)
+        sys.exit(1)
