@@ -283,6 +283,10 @@ while True:
         if form == "end":
             break
 
+        if form == "":
+            loop = 0
+            continue
+
         if loop != 0:
             form = "ans" + form
 
