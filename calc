@@ -16,16 +16,22 @@ def tokenize(form,ans):
     form = form.replace(" ","")
     
     while n < len(form):
-        if form[n].isdigit():
-            while n < len(form) and (form[n].isdigit() or form[n] == "."):
-                number += form[n]
-                n += 1
+        if form[n].isdigit() or form[n:n+3] == "ans":
 
-            formula.append(number)
-            if n < len(form) and (form[n] == "(" or form[n:n+3] in ["sin","cos","tan"] or form[n:n+2] == "pi" or form[n:n+4] == "root"):
-                formula.append("*")
+            if form[n:n+3] == "ans":
+                formula.append(ans)
+                n += 3
 
-            number = ""
+            else:
+                while n < len(form) and (form[n].isdigit() or form[n] == "."):
+                    number += form[n]
+                    n += 1
+
+                formula.append(number)
+                number = ""
+
+            if n < len(form) and (form[n] == "(" or form[n:n+3] in ["sin","cos","tan","ans"] or form[n:n+2] == "pi" or form[n:n+4] == "root"):
+                formula.append("α")
 
         elif form[n:n+2] == "**":
             formula.append("^")
@@ -34,16 +40,16 @@ def tokenize(form,ans):
         elif form[n] in "+-*/()^":
             formula.append(form[n])
             n += 1
-            if n < len(form) and form[n-1] == ")" and form[n] == "(":
-                formula.append("*")
+
+            if n < len(form) and form[n-1] == ")" and (form[n] == "(" or form[n:n+3] in ["sin","cos","tan","ans"] or form[n:n+2] == "pi" or form[n:n+4] == "root" or form[n].isdigit()):
+                formula.append("α")
 
         elif form[n:n+2] == "pi":
             formula.append(math.pi)
             n += 2
 
-        elif form[n:n+3] == "ans":
-            formula.append(ans)
-            n += 3
+            if n < len(form) and (form[n] == "(" or form[n:n+3] in ["sin","cos","tan","ans"] or form[n:n+2] == "pi" or form[n:n+4] == "root" or form[n].isdigit()):
+                formula.append("α")
 
         elif form[n:n+3] == "sin" or form[n:n+3] == "cos" or form[n:n+3] == "tan":
             formula.append(form[n:n+3])
@@ -51,7 +57,7 @@ def tokenize(form,ans):
 
         elif form[n:n+4] == "root":
             formula.append(form[n:n+4])
-            n += 4                             
+            n += 4
 
         else:
             n += 1
@@ -73,11 +79,14 @@ def arithmetic(form):
     
     form = minus(form)
 
+    if "α" in form:
+        form = primul(form)
+
     if "*" in form or "/" in form:
-        form = MulDiv(form)
+        form = muldiv(form)
 
     if "+" in form or "-" in form:
-        form = AddSub(form)
+        form = addsub(form)
 
     return form
 
@@ -88,7 +97,7 @@ def minus(form):
     n = 0
     
     while n < len(form):
-        if form[n] == "-" and (n == 0 or form[n-1] in ["+","-","*","/","(","^","sin","cos","tan","root"]):
+        if form[n] == "-" and (n == 0 or form[n-1] in ["+","-","*","/","(","^","α","sin","cos","tan","root"]):
             if isinstance(form[n+1],(int,float)):
                 if n+2 < len(form) and form[n+2] == "^":
                     pass
@@ -173,8 +182,25 @@ def priority(form):
     return form 
 
 
+#暗黙の乗算
+def primul(form):
+
+    n = 0
+
+    while n < len(form):
+        if form[n] == "α":
+            ans = form[n-1] * form[n+1]
+            form[n-1:n+2] = [ans]
+            n = n-1
+
+        else:
+            n += 1
+
+    return form
+
+
 #乗除の計算
-def MulDiv(form):
+def muldiv(form):
 
     n = 0
 
@@ -196,7 +222,7 @@ def MulDiv(form):
 
 
 #加減の計算
-def AddSub(form):
+def addsub(form):
     
     n = 0
     
@@ -244,6 +270,7 @@ def powsqrt(form):
         n -= 1
 
     return form
+
 
 ans = 0
 loop = 0
