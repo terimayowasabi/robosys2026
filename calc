@@ -246,6 +246,7 @@ def powsqrt(form):
     return form
 
 ans = 0
+loop = 0
 
 while True:
 
@@ -254,6 +255,9 @@ while True:
 
         if form == "end":
             break
+
+        if loop != 0:
+            form = "ans" + form
 
         formula = tokenize(form,ans)
 
@@ -271,7 +275,8 @@ while True:
             formula[0] = 0
 
         ans = formula[0]
-        print(formula[0])
+        loop += 1
+        print(ans, end="", flush=True)
 
     except ZeroDivisionError:
         print("ZeroDivision",file=sys.stderr)
@@ -294,5 +299,5 @@ while True:
         sys.exit(1)
 
     except EOFError:
-        print("EOFError",file=sys.stderr)
-        sys.exit(1)
+        print(end="\n")
+        break
