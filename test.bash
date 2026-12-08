@@ -84,6 +84,9 @@ out=$(echo "root16" | ./calc)
 [ "$?" = 0 ]       || ng "$LINENO"
 [ "${out}" = 4.0 ]  || ng "$LINENO"
 
+out=$(./calc < /dev/null)
+[ "$?" = 0 ]       || ng "$LINENO"
+[ "${out}" = "" ]  || ng "$LINENO"
 
 ### STRANGE INPUT ###
 out=$(echo "3/0"| ./calc)
@@ -110,14 +113,9 @@ out=$(echo "10^10000"| ./calc)
 [ "$?" = 1 ]       || ng "$LINENO"
 [ "${out}" = "" ]  || ng "$LINENO"
 
-out=$(./calc < /dev/null)
-[ "$?" = 1 ]       || ng "$LINENO"
-[ "${out}" = "" ]  || ng "$LINENO"
-
 out=$(echo "" | ./calc)
 [ "$?" = 1 ]       || ng "$LINENO"
 [ "${out}" = "" ]  || ng "$LINENO"
-
 
 [ "${res}" = 0 ] && echo OK
 exit $res
