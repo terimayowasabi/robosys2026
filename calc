@@ -26,9 +26,18 @@ def tokenize(form,ans):
             formula.append(number)
             number = ""
 
-        elif form[n:n+6] in ["arcsin","arccos","arctan"]:
-            formula.append(form[n:n+6])
+        elif form[n:n+6] == "arcsin":
+            formula.append("asin")
             n += 6
+
+        elif form[n:n+6] == "arccos":
+            formula.append("acos")
+            n += 6
+
+        elif form[n:n+6] == "arctan":
+            formula.append("atan")
+            n += 6
+
 
         elif form[n:n+4] in ["asin","acos","atan","root"]:
             formula.append(form[n:n+4])
@@ -73,7 +82,6 @@ def tokenize(form,ans):
                 if i+1 < len(formula) and formula[i] == ")" and formula[i+1] not in ["+","-","*","/",")","^","**"]:
                     formula.insert(i+1, "α")
                     i += 1
-                    print(formula)
 
                 else:
                     i += 1
@@ -135,6 +143,18 @@ def trigonometric(form):
 
         elif form[n] == "tan":
             form[n:n+2] = [math.tan(math.radians(form[n+1]))]
+            n += 1
+
+        elif form[n] == "asin":
+            form[n:n+2] = [math.degrees(math.asin(form[n+1]))]
+            n += 1
+
+        elif form[n] == "acos":
+            form[n:n+2] = [math.degrees(math.acos(form[n+1]))]
+            n += 1
+
+        elif form[n] == "atan":
+            form[n:n+2] = [math.degrees(math.atan(form[n+1]))]
             n += 1
 
         else:
@@ -303,7 +323,7 @@ while True:
         if "(" in formula:
             formula = priority(formula)
 
-        if "sin" in formula or "cos" in formula or "tan" in formula:
+        if "sin" in formula or "cos" in formula or "tan" in formula or "asin" in formula or "acos" in formula or "atan" in formula:
             formula = trigonometric(formula)
 
         if "^" in formula or "root" in formula:
