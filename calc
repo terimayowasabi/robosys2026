@@ -10,65 +10,73 @@ import math
 def tokenize(form,ans):
     
     formula = []
-    n = 0 
+    n = 0
+    i = 0
     number = ""
 
     form = form.replace(" ","")
     
     while n < len(form):
-        if form[n].isdigit() or form[n:n+3] == "ans":
+        
+        if form[n].isdigit():
+            while n < len(form) and (form[n].isdigit() or form[n] == "."):
+                number += form[n]
+                n += 1
+            
+            formula.append(number)
+            number = ""
 
-            if form[n:n+3] == "ans":
-                formula.append(ans)
-                n += 3
+        elif form[n:n+6] in ["arcsin","arccos","arctan"]:
+            formula.append(form[n:n+6])
+            n += 6
 
-            else:
-                while n < len(form) and (form[n].isdigit() or form[n] == "."):
-                    number += form[n]
-                    n += 1
+        elif form[n:n+4] in ["asin","acos","atan","root"]:
+            formula.append(form[n:n+4])
+            n += 4
 
-                formula.append(number)
-                number = ""
+        elif form[n:n+3] in ["sin","cos","tan","ans"]:
+            formula.append(form[n:n+3])
+            n += 3
 
-            if n < len(form) and (form[n] == "(" or form[n:n+3] in ["sin","cos","tan","ans"] or form[n:n+2] == "pi" or form[n:n+4] == "root"):
-                formula.append("α")
-
-        elif form[n:n+2] == "**":
-            formula.append("^")
+        elif form[n:n+2] in ["pi","**"]:
+            formula.append(form[n:n+2])
             n += 2
 
         elif form[n] in "+-*/()^":
             formula.append(form[n])
             n += 1
 
-            if n < len(form) and form[n-1] == ")" and (form[n] == "(" or form[n:n+3] in ["sin","cos","tan","ans"] or form[n:n+2] == "pi" or form[n:n+4] == "root" or form[n].isdigit()):
-                formula.append("α")
-
-        elif form[n:n+2] == "pi":
-            formula.append(math.pi)
-            n += 2
-
-            if n < len(form) and (form[n] == "(" or form[n:n+3] in ["sin","cos","tan","ans"] or form[n:n+2] == "pi" or form[n:n+4] == "root" or form[n].isdigit()):
-                formula.append("α")
-
-        elif form[n:n+3] == "sin" or form[n:n+3] == "cos" or form[n:n+3] == "tan":
-            formula.append(form[n:n+3])
-            n += 3
-
-        elif form[n:n+4] == "root":
-            formula.append(form[n:n+4])
-            n += 4
-
         else:
             n += 1
 
+    while i < len(formula):
 
-    for i in range(len(formula)):
-        try:
-            formula[i] = float(formula[i])
+        if formula[i] == "ans":
+            formula[i] = (ans)
 
-        except ValueError:
-            pass
+        elif formula[i] == "pi":
+            formula[i] = (math.pi)
+
+        elif formula[i] == "**":
+            formula[i] = ("^")
+
+        else:
+            try:
+                formula[i] = float(formula[i])
+                if i+1 < len(formula) and formula[i+1] not in ["+","-","*","/",")","^","**"]:
+                    formula.insert(i+1, "α")
+
+                i += 1
+
+            except ValueError:
+
+                if i+1 < len(formula) and formula[i] == ")" and formula[i+1] not in ["+","-","*","/",")","^","**"]:
+                    formula.insert(i+1, "α")
+                    i += 1
+                    print(formula)
+
+                else:
+                    i += 1
 
     formula = minus(formula)
     return formula
