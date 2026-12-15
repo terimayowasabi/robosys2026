@@ -108,33 +108,6 @@ out=$(echo "asin(0.5)^2" | ./calc)
 [ "$?" = 0 ]       || ng "$LINENO"
 [ "${out}" = 900.0000000000002 ]  || ng "$LINENO"
 
-out=$(./calc << 'EOF'
-2+3
-*2
-/5
-EOF
-)
-[ "$?" = 0 ]              || ng "$LINENO"
-[ "${out}" = "5.010.02.0" ] || ng "$LINENO"
-
-out=$(./calc << 'EOF'
-2+3
-
-10+5
-EOF
-)
-[ "$?" = 0 ]              || ng "$LINENO"
-[ "${out}" = "5.015.0" ] || ng "$LINENO"
-
-out=$(./calc << 'EOF'
-2+3
-*2
-end
-EOF
-)
-[ "$?" = 0 ]              || ng "$LINENO"
-[ "${out}" = "5.010.0" ] || ng "$LINENO"
-
 
 ### STRANGE INPUT ###
 out=$(echo "3/0"| ./calc)

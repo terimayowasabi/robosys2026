@@ -320,6 +320,10 @@ while True:
 
         formula = tokenize(form,ans)
 
+        if not sys.stdin.isatty():
+            if formula[0] in ["+","*","/","^",")","α"]:
+                continue
+
         if "(" in formula:
             formula = priority(formula)
 
@@ -334,8 +338,14 @@ while True:
             formula[0] = 0
 
         ans = formula[0]
-        loop += 1
         print(ans, end="", flush=True)
+        
+        if not sys.stdin.isatty():
+            loop = 0
+            print(end="\n")
+
+        else:
+            loop += 1
 
     except ZeroDivisionError:
         print("ZeroDivision",file=sys.stderr)
