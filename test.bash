@@ -88,9 +88,52 @@ out=$(echo "" | ./calc)
 [ "$?" = 0 ]       || ng "$LINENO"
 [ "${out}" = "" ]  || ng "$LINENO"
 
-out=$(./calc < /dev/null)
+out=$(echo "asin(0.5)" | ./calc)
 [ "$?" = 0 ]       || ng "$LINENO"
-[ "${out}" = "" ]  || ng "$LINENO"
+[ "${out}" = 30.000000000000004 ]  || ng "$LINENO"
+
+out=$(echo "acos(-1)" | ./calc)
+[ "$?" = 0 ]       || ng "$LINENO"
+[ "${out}" = 180.0 ]  || ng "$LINENO"
+
+out=$(echo "arctan(1)" | ./calc)
+[ "$?" = 0 ]       || ng "$LINENO"
+[ "${out}" = 45.0 ]  || ng "$LINENO"
+
+out=$(echo "2*asin(0.5)" | ./calc)
+[ "$?" = 0 ]       || ng "$LINENO"
+[ "${out}" = 60.00000000000001 ]  || ng "$LINENO"
+
+out=$(echo "asin(0.5)^2" | ./calc)
+[ "$?" = 0 ]       || ng "$LINENO"
+[ "${out}" = 900.0000000000002 ]  || ng "$LINENO"
+
+out=$(./calc << 'EOF'
+2+3
+*2
+/5
+EOF
+)
+[ "$?" = 0 ]              || ng "$LINENO"
+[ "${out}" = "5.010.02.0" ] || ng "$LINENO"
+
+out=$(./calc << 'EOF'
+2+3
+
+10+5
+EOF
+)
+[ "$?" = 0 ]              || ng "$LINENO"
+[ "${out}" = "5.015.0" ] || ng "$LINENO"
+
+out=$(./calc << 'EOF'
+2+3
+*2
+end
+EOF
+)
+[ "$?" = 0 ]              || ng "$LINENO"
+[ "${out}" = "5.010.0" ] || ng "$LINENO"
 
 
 ### STRANGE INPUT ###
@@ -117,6 +160,15 @@ out=$(echo "4*/3"| ./calc)
 out=$(echo "10^10000"| ./calc)
 [ "$?" = 1 ]       || ng "$LINENO"
 [ "${out}" = "" ]  || ng "$LINENO"
+
+out=$(echo "asin(2)"| ./calc)
+[ "$?" = 1 ]       || ng "$LINENO"
+[ "${out}" = "" ]  || ng "$LINENO"
+
+out=$(echo "acos(-2)"| ./calc)
+[ "$?" = 1 ]       || ng "$LINENO"
+[ "${out}" = "" ]  || ng "$LINENO"
+
 
 [ "${res}" = 0 ] && echo OK
 exit $res
