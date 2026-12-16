@@ -12,6 +12,7 @@ def tokenize(form,ans):
     formula = []
     n = 0
     i = 0
+    dot = 0
     number = ""
 
     form = form.replace(" ","")
@@ -20,11 +21,17 @@ def tokenize(form,ans):
         
         if form[n].isdigit():
             while n < len(form) and (form[n].isdigit() or form[n] == "."):
+                if form[n] == ".":
+                    dot += 1
+                    if dot >= 2:
+                        raise ValueError
+
                 number += form[n]
                 n += 1
             
             formula.append(number)
             number = ""
+            dot = 0
 
         elif form[n:n+6] == "arcsin":
             formula.append("asin")
@@ -56,7 +63,7 @@ def tokenize(form,ans):
             n += 1
 
         else:
-            n += 1
+            raise ValueError
 
     while i < len(formula):
 
@@ -113,7 +120,7 @@ def minus(form):
     n = 0
     
     while n < len(form):
-        if form[n] == "-" and (n == 0 or form[n-1] in ["+","-","*","/","(","^","α","sin","cos","tan","root"]):
+        if form[n] == "-" and (n == 0 or form[n-1] in ["+","-","*","/","(","^","α","sin","cos","tan","root","asin","acos","atan"]):
             if isinstance(form[n+1],(int,float)):
                 if n+2 < len(form) and form[n+2] == "^":
                     pass
@@ -302,6 +309,7 @@ def powsqrt(form):
 
 ans = 0
 loop = 0
+error = 0
 
 while True:
 
@@ -321,7 +329,10 @@ while True:
         formula = tokenize(form,ans)
 
         if not sys.stdin.isatty():
+
             if formula[0] in ["+","*","/","^",")","α"]:
+                print("ValueError",file=sys.stderr)
+                error = 1
                 continue
 
         if "(" in formula:
@@ -338,35 +349,66 @@ while True:
             formula[0] = 0
 
         ans = formula[0]
-        print(ans, end="", flush=True)
         
         if not sys.stdin.isatty():
+            print(ans)
             loop = 0
-            print(end="\n")
 
         else:
+            print(ans, end="", flush=True)
             loop += 1
 
     except ZeroDivisionError:
         print("ZeroDivision",file=sys.stderr)
-        sys.exit(1)
+        if sys.stdin.isatty():
+            sys.exit(1)
+
+        else:
+            error = 1
+            continue
 
     except ValueError:
         print("ValueError",file=sys.stderr)
-        sys.exit(1)
+        if sys.stdin.isatty():
+            sys.exit(1)
+
+        else:
+            error = 1
+            continue
+
 
     except IndexError:
         print("IndexError",file=sys.stderr)
-        sys.exit(1)
+        if sys.stdin.isatty():
+            sys.exit(1)
+
+        else:
+            error = 1
+            continue
+
 
     except TypeError:
         print("TypeError",file=sys.stderr)
-        sys.exit(1)
+        if sys.stdin.isatty():
+            sys.exit(1)
+
+        else:
+            error = 1
+            continue
+
 
     except OverflowError:
         print("OverflowError",file=sys.stderr)
-        sys.exit(1)
+        if sys.stdin.isatty():
+            sys.exit(1)
+
+        else:
+            error = 1
+            continue
+
 
     except EOFError:
-        print(end="\n")
         break
+
+if error == 1:
+    sys.exit(1)
