@@ -60,6 +60,34 @@ out=$(echo "cos180" | ./calc)
 [ "$?" = 0 ]       || ng "$LINENO"
 [ "${out}" = -1.0 ]  || ng "$LINENO"
 
+out=$(echo "asin(0.5)" | ./calc)
+[ "$?" = 0 ]       || ng "$LINENO"
+[ "${out}" = 30.000000000000004 ]  || ng "$LINENO"
+
+out=$(echo "acos(-1)" | ./calc)
+[ "$?" = 0 ]       || ng "$LINENO"
+[ "${out}" = 180.0 ]  || ng "$LINENO"
+
+out=$(echo "arctan(1)" | ./calc)
+[ "$?" = 0 ]       || ng "$LINENO"
+[ "${out}" = 45.0 ]  || ng "$LINENO"
+
+out=$(echo "2*asin(0.5)" | ./calc)
+[ "$?" = 0 ]       || ng "$LINENO"
+[ "${out}" = 60.00000000000001 ]  || ng "$LINENO"
+
+out=$(echo "asin(0.5)^2" | ./calc)
+[ "$?" = 0 ]       || ng "$LINENO"
+[ "${out}" = 900.0000000000002 ]  || ng "$LINENO"
+
+out=$(echo "pi" | ./calc)
+[ "$?" = 0 ]       || ng "$LINENO"
+[ "${out}" = 3.141592653589793 ]  || ng "$LINENO"
+
+out=$(echo "pi2" | ./calc)
+[ "$?" = 0 ]       || ng "$LINENO"
+[ "${out}" = 6.283185307179586 ]  || ng "$LINENO"
+
 out=$(echo "-2^2" | ./calc)
 [ "$?" = 0 ]       || ng "$LINENO"
 [ "${out}" = -4.0 ]  || ng "$LINENO"
@@ -88,25 +116,13 @@ out=$(echo "" | ./calc)
 [ "$?" = 0 ]       || ng "$LINENO"
 [ "${out}" = "" ]  || ng "$LINENO"
 
-out=$(echo "asin(0.5)" | ./calc)
+out=$(echo "ans2" | ./calc)
 [ "$?" = 0 ]       || ng "$LINENO"
-[ "${out}" = 30.000000000000004 ]  || ng "$LINENO"
+[ "${out}" = 0 ]  || ng "$LINENO"
 
-out=$(echo "acos(-1)" | ./calc)
+out=$(printf "2\nans+3\n" | ./calc)
 [ "$?" = 0 ]       || ng "$LINENO"
-[ "${out}" = 180.0 ]  || ng "$LINENO"
-
-out=$(echo "arctan(1)" | ./calc)
-[ "$?" = 0 ]       || ng "$LINENO"
-[ "${out}" = 45.0 ]  || ng "$LINENO"
-
-out=$(echo "2*asin(0.5)" | ./calc)
-[ "$?" = 0 ]       || ng "$LINENO"
-[ "${out}" = 60.00000000000001 ]  || ng "$LINENO"
-
-out=$(echo "asin(0.5)^2" | ./calc)
-[ "$?" = 0 ]       || ng "$LINENO"
-[ "${out}" = 900.0000000000002 ]  || ng "$LINENO"
+[ "${out}" = "$(printf '2.0\n5.0')" ]  || ng "$LINENO"
 
 
 ### STRANGE INPUT ###
@@ -141,6 +157,38 @@ out=$(echo "asin(2)"| ./calc)
 out=$(echo "acos(-2)"| ./calc)
 [ "$?" = 1 ]       || ng "$LINENO"
 [ "${out}" = "" ]  || ng "$LINENO"
+
+out=$(echo "+2"| ./calc)
+[ "$?" = 1 ]       || ng "$LINENO"
+[ "${out}" = "" ]  || ng "$LINENO"
+
+out=$(echo "1..2"| ./calc)
+[ "$?" = 1 ]       || ng "$LINENO"
+[ "${out}" = "" ]  || ng "$LINENO"
+
+out=$(echo "1.2.3"| ./calc)
+[ "$?" = 1 ]       || ng "$LINENO"
+[ "${out}" = "" ]  || ng "$LINENO"
+
+out=$(echo "a"| ./calc)
+[ "$?" = 1 ]       || ng "$LINENO"
+[ "${out}" = "" ]  || ng "$LINENO"
+
+out=$(echo "2a2"| ./calc)
+[ "$?" = 1 ]       || ng "$LINENO"
+[ "${out}" = "" ]  || ng "$LINENO"
+
+out=$(echo "(2+3"| ./calc)
+[ "$?" = 1 ]       || ng "$LINENO"
+[ "${out}" = "" ]  || ng "$LINENO"
+
+out=$(printf "1/0\n2+3\n" | ./calc)
+[ "$?" = 1 ]       || ng "$LINENO"
+[ "${out}" = 5.0 ]  || ng "$LINENO"
+
+out=$(printf "asin(2)\n3*4\n" | ./calc)
+[ "$?" = 1 ]       || ng "$LINENO"
+[ "${out}" = 12.0 ]  || ng "$LINENO"
 
 
 [ "${res}" = 0 ] && echo OK
