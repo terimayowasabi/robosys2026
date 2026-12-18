@@ -130,7 +130,7 @@
 ### 三角関数と逆三角関数
 - `sin, cos, tan, asin (arcsin), acos (arccos), atan (arctan)` が利用できる。
 - 三角関数は`sin(度数)` 、度数の計算が必要ない場合は`sin度数` で利用できる。
-- 逆三角関数は`asin(数値)` 、または`arcsin(数値)` 、数値の計算が必要ない場合は`asin数値` 、または`arcsin数値`で利用できる。
+- 逆三角関数は`asin(数値)` 、または`arcsin(数値)` 、数値の計算が必要ない場合は`asin数値` 、または`arcsin数値` で利用できる。
   - `asin(x)` と`acos(x)` の数値x は、定義域-1 ≤ x ≤ 1 の範囲で利用できる。 
   ```
   $ echo "sin(90)" | ./calc
