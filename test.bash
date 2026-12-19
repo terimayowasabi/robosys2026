@@ -142,7 +142,8 @@ out=$(printf "2\nans+3\n" | ./calc)
 
 out=$(printf "2+3\n-2\nend\n" | script -qec "./calc" /dev/null)
 [ "$?" = 0 ]       || ng "$LINENO"
-echo "$out" | grep -q "3.0" || ng "$LINENO"
+echo "$out" | grep -q "5\.0" || ng "$LINENO"
+echo "$out" | grep -q "3\.0" || ng "$LINENO"
 
 
 ### STRANGE INPUT ###
