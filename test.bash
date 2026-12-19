@@ -120,9 +120,29 @@ out=$(echo "ans2" | ./calc)
 [ "$?" = 0 ]       || ng "$LINENO"
 [ "${out}" = 0.0 ]  || ng "$LINENO"
 
+out=$(echo "1.1114" | ./calc)
+[ "$?" = 0 ]       || ng "$LINENO"
+[ "${out}" = 1.111 ]  || ng "$LINENO"
+
+out=$(echo "1.1115" | ./calc)
+[ "$?" = 0 ]       || ng "$LINENO"
+[ "${out}" = 1.112 ]  || ng "$LINENO"
+
+out=$(echo "-1.1114" | ./calc)
+[ "$?" = 0 ]       || ng "$LINENO"
+[ "${out}" = -1.111 ]  || ng "$LINENO"
+
+out=$(echo "-1.1115" | ./calc)
+[ "$?" = 0 ]       || ng "$LINENO"
+[ "${out}" = -1.112 ]  || ng "$LINENO"
+
 out=$(printf "2\nans+3\n" | ./calc)
 [ "$?" = 0 ]       || ng "$LINENO"
 [ "${out}" = "$(printf '2.0\n5.0')" ]  || ng "$LINENO"
+
+out=$(printf "2+3\n-2\nend\n" | script -qec "./calc" /dev/null)
+[ "$?" = 0 ]       || ng "$LINENO"
+echo "$out" | grep -q "3.0" || ng "$LINENO"
 
 
 ### STRANGE INPUT ###
