@@ -54,7 +54,7 @@ out=$(echo "cos(100+80)" | ./calc)
 
 out=$(echo "tan(100-100)" | ./calc)
 [ "$?" = 0 ]       || ng "$LINENO"
-[ "${out}" = 0 ]  || ng "$LINENO"
+[ "${out}" = 0.0 ]  || ng "$LINENO"
 
 out=$(echo "cos180" | ./calc)
 [ "$?" = 0 ]       || ng "$LINENO"
@@ -62,7 +62,7 @@ out=$(echo "cos180" | ./calc)
 
 out=$(echo "asin(0.5)" | ./calc)
 [ "$?" = 0 ]       || ng "$LINENO"
-[ "${out}" = 30.000000000000004 ]  || ng "$LINENO"
+[ "${out}" = 30.0 ]  || ng "$LINENO"
 
 out=$(echo "acos(-1)" | ./calc)
 [ "$?" = 0 ]       || ng "$LINENO"
@@ -74,19 +74,19 @@ out=$(echo "arctan(1)" | ./calc)
 
 out=$(echo "2*asin(0.5)" | ./calc)
 [ "$?" = 0 ]       || ng "$LINENO"
-[ "${out}" = 60.00000000000001 ]  || ng "$LINENO"
+[ "${out}" = 60.0 ]  || ng "$LINENO"
 
 out=$(echo "asin(0.5)^2" | ./calc)
 [ "$?" = 0 ]       || ng "$LINENO"
-[ "${out}" = 900.0000000000002 ]  || ng "$LINENO"
+[ "${out}" = 900.0 ]  || ng "$LINENO"
 
 out=$(echo "pi" | ./calc)
 [ "$?" = 0 ]       || ng "$LINENO"
-[ "${out}" = 3.141592653589793 ]  || ng "$LINENO"
+[ "${out}" = 3.142 ]  || ng "$LINENO"
 
 out=$(echo "pi2" | ./calc)
 [ "$?" = 0 ]       || ng "$LINENO"
-[ "${out}" = 6.283185307179586 ]  || ng "$LINENO"
+[ "${out}" = 6.283 ]  || ng "$LINENO"
 
 out=$(echo "-2^2" | ./calc)
 [ "$?" = 0 ]       || ng "$LINENO"
@@ -118,7 +118,7 @@ out=$(echo "" | ./calc)
 
 out=$(echo "ans2" | ./calc)
 [ "$?" = 0 ]       || ng "$LINENO"
-[ "${out}" = 0 ]  || ng "$LINENO"
+[ "${out}" = 0.0 ]  || ng "$LINENO"
 
 out=$(printf "2\nans+3\n" | ./calc)
 [ "$?" = 0 ]       || ng "$LINENO"

@@ -4,6 +4,7 @@
 
 import sys
 import math
+from decimal import Decimal, ROUND_HALF_UP
 
 
 #入力処理
@@ -307,6 +308,12 @@ def powsqrt(form):
     return form
 
 
+def round_digits(ans,digits):
+    digits = str(digits)
+    round_ans = Decimal(str(ans)).quantize(Decimal(digits), rounding=ROUND_HALF_UP)
+    return float(round_ans)
+
+
 ans = 0
 loop = 0
 error = 0
@@ -349,6 +356,7 @@ while True:
             formula[0] = 0
 
         ans = formula[0]
+        ans = round_digits(ans,0.001)
         
         if not sys.stdin.isatty():
             print(ans)
