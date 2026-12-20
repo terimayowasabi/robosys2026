@@ -1,5 +1,5 @@
 # robosys2026
-このリポジトリは 2026 年のロボットシステム学の講義で利用するリポジトリです。いくつかのソフトウェアパッケージを公開しています。   
+このリポジトリは2026年のロボットシステム学の講義で利用するリポジトリです。いくつかのソフトウェアパッケージを公開しています。   
 
 ## calc コマンド  
 ![test](https://github.com/terimayowasabi/robosys2026/actions/workflows/test.yml/badge.svg)
@@ -7,16 +7,16 @@
 - 標準入力から読み込んだ数式を計算する。  
 
 - インストール方法  
-  1. GitHub 上で **[robosys2026](https://github.com/terimayowasabi/robosys2026 "robosys2026")** のリポジトリの Code から URL をコピーする。  
+  1. GitHub上で **[robosys2026](https://github.com/terimayowasabi/robosys2026 "robosys2026")** のリポジトリのCodeからURLをコピーする。  
   
   2. 自身の環境に合った以下のコマンドを実行し、リポジトリをクローンする。  
      - HTTPS: `$ git clone https://github.com/terimayowasabi/robosys2026.git`  
      - SSH: `$ git clone git@github.com:terimayowasabi/robosys2026.git`  
      - GitHub CLI: `$ gh repo clone terimayowasabi/robosys2026`  
   
-  3. `$ cd robosys2026` で robosys2026 へ移動。  
+  3. `$ cd robosys2026` でrobosys2026へ移動。  
   
-  4. calc の実行権限がない場合、 `$ chmod +x calc` で権限を付与する。  
+  4. calcの実行権限がない場合、`$ chmod +x calc` で権限を付与する。  
   
 ### 入力方法
 - `$ echo "数式" | ./calc` で一つの数式を計算できる。 
@@ -24,7 +24,7 @@
   $ echo "2+3*4" | ./calc
   14.0
   ```  
-- `$ ./calc < file` 、 `printf "数式\n数式\n" | ./calc` で複数行の数式を計算できる。
+- `$ ./calc < file` 、`printf "数式\n数式\n" | ./calc` で複数行の数式を計算できる。
   - 行ごとに別の数式として計算します。
   - 一つ前の行の答えは `ans` で利用できます。
   ```
@@ -50,9 +50,9 @@
   ```  
 
 - `./calc` で起動することで対話モードで利用もできます。
-  - 対話モードは Ctrl+D または、 `end` を入力することで終了します。  
+  - 対話モードはCtrl+Dまたは、`end` を入力することで終了します。  
   - 計算の答えは `ans` で利用できる。
-  - 対話中に Enter を押すことで連続計算の状態をリセットできる。
+  - 対話中にEnterを押すことで連続計算の状態をリセットできる。
     - リセット前の計算の答えは `ans` で利用できる。
   ```
   $ ./calc
@@ -63,18 +63,18 @@
     
   $ ./calc
   2+3
-  5.0-2     # 出力 5.0 にそのまま入力の -2 を追加
-  3.0*ans   # 出力 3.0 にそのまま入力の ans (上式の答え) を追加
-  9.0       # Ctrl+D を押して終了
+  5.0-2     # 出力5.0にそのまま入力の-2を追加
+  3.0*ans   # 出力3.0にそのまま入力のans(上式の答え) を追加
+  9.0       # Ctrl+Dを押して終了
   $
     
   $ ./calc
   2+3
-  5.0       # Enter を押す
+  5.0       # Enterを押す
   -2+3
-  1.0       # Enter を押す
-  ans+2     # リセット前の ans (1.0) を利用
-  3.0end    # 出力にそのまま end を入力して終了
+  1.0       # Enterを押す
+  ans+2     # リセット前のans(1.0) を利用
+  3.0end    # 出力にそのままendを入力して終了
   $
   ```  
 
@@ -84,12 +84,12 @@
   $ echo "2 + 3" | ./calc
   5.0
   ```   
-- `ans` の初期値は 0.0 になっている。
+- `ans` の初期値は0.0になっている。
   ```
   $ echo "ans" | ./calc
   0.0
   ``` 
-- 出力は小数第 4 位で四捨五入される。 
+- 出力は小数第4位で四捨五入される。 
   ```
   $ echo "1.1115" | ./calc
   1.112
@@ -199,7 +199,7 @@
 
 
 ## ライセンス
-- このソフトウェアパッケージは、 3 条項 BSD ライセンスの下、再頒布および使用が許可されます。
+- このソフトウェアパッケージは、3条項BSDライセンスの下、再頒布および使用が許可されます。
 - このパッケージのコードの一部は、下記のスライド（CC BY-SA 4.0 by Taro Suzuki）のものを、
   本人の許可を得て自身の著作としたものです。
   - https://github.com/tarolab-cit/lectures/tree/main/robosys2026
