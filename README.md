@@ -1,5 +1,5 @@
 # robosys2026
-このリポジトリは2026年のロボットシステム学の講義で利用するリポジトリです。いくつかのソフトウェアパッケージを公開しています。   
+このリポジトリは 2026 年のロボットシステム学の講義で利用するリポジトリです。いくつかのソフトウェアパッケージを公開しています。   
 
 ## calc コマンド  
 ![test](https://github.com/terimayowasabi/robosys2026/actions/workflows/test.yml/badge.svg)
@@ -14,7 +14,7 @@
      - SSH: `$ git clone git@github.com:terimayowasabi/robosys2026.git`  
      - GitHub CLI: `$ gh repo clone terimayowasabi/robosys2026`  
   
-  3. `$ cd robosys2026` でrobosys2026へ移動。  
+  3. `$ cd robosys2026` でrobosys2026 へ移動。  
   
   4. calc の実行権限がない場合、`$ chmod +x calc` で権限を付与する。  
   
@@ -63,8 +63,8 @@
     
   $ ./calc
   2+3
-  5.0-2     # 出力5.0にそのまま入力の-2を追加
-  3.0*ans   # 出力3.0にそのまま入力のans (上式の答え)を追加
+  5.0-2     # 出力 5.0 にそのまま入力の -2 を追加
+  3.0*ans   # 出力 3.0 にそのまま入力のans (上式の答え)を追加
   9.0       # Ctrl+D を押して終了
   $
     
@@ -73,7 +73,7 @@
   5.0       # Enter を押す
   -2+3
   1.0       # Enter を押す
-  ans+2     # リセット前のans(1.0)を利用
+  ans+2     # リセット前のans(1.0) を利用
   3.0end    # 出力にそのままend を入力して終了
   $
   ```  
@@ -84,7 +84,7 @@
   $ echo "2 + 3" | ./calc
   5.0
   ```   
-- `ans` の初期値は0.0になっている。
+- `ans` の初期値は 0.0 になっている。
   ```
   $ echo "ans" | ./calc
   0.0
@@ -139,7 +139,7 @@
 - `sin, cos, tan, asin (arcsin), acos (arccos), atan (arctan)` が利用できる。
 - 三角関数は`sin(度数)` 、度数の計算が必要ない場合は`sin度数` で利用できる。
 - 逆三角関数は`asin(数値)` 、または`arcsin(数値)` 、数値の計算が必要ない場合は`asin数値` 、または`arcsin数値` で利用できる。
-  - `asin(x)` と`acos(x)` の数値x は、定義域-1 ≤ x ≤ 1 の範囲で利用できる。 
+  - `asin(x)` と`acos(x)` の数値x は、定義域 -1 ≤ x ≤ 1 の範囲で利用できる。 
   ```
   $ echo "sin(90)" | ./calc
   1.0
