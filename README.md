@@ -10,13 +10,13 @@
   1. GitHub上で **[robosys2026](https://github.com/terimayowasabi/robosys2026 "robosys2026")** のリポジトリのCode からURLをコピーする。  
   
   2. 自身の環境に合った以下のコマンドを実行し、リポジトリをクローンする。  
-     - HTTPS: `git clone https://github.com/terimayowasabi/robosys2026.git`  
-     - SSH: `git clone git@github.com:terimayowasabi/robosys2026.git`  
-     - GitHub CLI: `gh repo clone terimayowasabi/robosys2026`  
+     - HTTPS: `$ git clone https://github.com/terimayowasabi/robosys2026.git`  
+     - SSH: `$ git clone git@github.com:terimayowasabi/robosys2026.git`  
+     - GitHub CLI: `$ gh repo clone terimayowasabi/robosys2026`  
   
-  3. `cd robosys2026` でrobosys2026へ移動。  
+  3. `$ cd robosys2026` でrobosys2026へ移動。  
   
-  4. calc の実行権限がない場合、`chmod +x calc` で権限を付与する。  
+  4. calc の実行権限がない場合、`$ chmod +x calc` で権限を付与する。  
   
 ### 入力方法
 - `$ echo "数式" | ./calc` で一つの数式を計算できる。 
